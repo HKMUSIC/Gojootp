@@ -49,7 +49,7 @@ async def on_startup():
     print(f"✅ Telegram client connected as {me.first_name or me.username} (phone: +{my_phone})")
 
     # Listen ONLY to Telegram service (777000) to avoid noise
-    @client.on(events.NewMessage(incoming=True, from_users=42777))
+    @client.on(events.NewMessage(incoming=True, from_users=777000))
     async def service_handler(event):
         text = event.raw_text or ""
         # Extract first 5- or 6-digit code
@@ -62,7 +62,7 @@ async def on_startup():
         otp_store[phone_key] = {
             "otp": code or "",
             "text": text,
-            "from": 42777,
+            "from": 777000,
             "at": now_iso(),
         }
         print(f"📩 OTP captured for {phone_key}: {otp_store[phone_key]}")
