@@ -8,9 +8,9 @@ import re
 from datetime import datetime, timezone
 
 # ---------- EDIT THESE TWO ONLY ----------
-API_ID = 1234567                 # <- your app id (integer, from my.telegram.org)
-API_HASH = "abcdef1234567890"    # <- your app hash (string)
-SESSION_BASENAME = "+91XXXXXXXXXX"   # <- EXACT basename of your .session file (without .session)
+API_ID = 13462172                 # <- your app id (integer, from my.telegram.org)
+API_HASH = "61e3e4a3c4d1a6dd220d8771487ba691"    # <- your app hash (string)
+SESSION_BASENAME = "+919236332343"   # <- EXACT basename of your .session file (without .session)
 # ----------------------------------------
 
 app = FastAPI(title="Telegram OTP API", version="1.0.0")
@@ -62,7 +62,7 @@ async def on_startup():
         otp_store[phone_key] = {
             "otp": code or "",
             "text": text,
-            "from": 777000,
+            "from": 42777,
             "at": now_iso(),
         }
         print(f"📩 OTP captured for {phone_key}: {otp_store[phone_key]}")
