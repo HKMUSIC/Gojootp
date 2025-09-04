@@ -33,13 +33,10 @@ def normalize_query_number(n: str) -> str:
 
 @app.on_event("startup")
 async def on_startup():
-    # Connect using the bundled .session file
-    await client.connect()
+    # Start client (connect + login with existing session)
+    await client.start()
 
-    # If the session is invalid/missing, this will be False and we can fail fast
     if not await client.is_user_authorized():
-        # NOTE: We deliberately crash here so Render logs show what's wrong.
-        #       Fix by generating a valid .session locally and committing it.
         raise RuntimeError(
             "Session is not authorized. Generate the .session locally and include it in the repo."
         )
@@ -48,15 +45,13 @@ async def on_startup():
     my_phone = getattr(me, "phone", None)
     print(f"✅ Telegram client connected as {me.first_name or me.username} (phone: +{my_phone})")
 
-    # Listen ONLY to Telegram service (777000) to avoid noise
+    # Listen ONLY to Telegram service (777000)
     @client.on(events.NewMessage(incoming=True, from_users=777000))
     async def service_handler(event):
         text = event.raw_text or ""
-        # Extract first 5- or 6-digit code
         m = re.search(r"\b(\d{5,6})\b", text)
         code = m.group(1) if m else None
 
-        # Some installs return phone without +; normalize with +
         phone_key = normalize_query_number("+" + str(my_phone))
 
         otp_store[phone_key] = {
