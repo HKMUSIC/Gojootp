@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 # ---------- EDIT THESE TWO ONLY ----------
 API_ID = 13462172                 # <- your app id (integer, from my.telegram.org)
 API_HASH = "61e3e4a3c4d1a6dd220d8771487ba691"    # <- your app hash (string)
-SESSION_BASENAME = "+919236332343"   # <- EXACT basename of your .session file (without .session)
+SESSION_BASENAME = "+917897464176"   # <- EXACT basename of your .session file (without .session)
 # ----------------------------------------
 
 app = FastAPI(title="Telegram OTP & Message API", version="1.1.0")
